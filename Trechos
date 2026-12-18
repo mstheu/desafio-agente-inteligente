@@ -1,0 +1,29 @@
+# Trechos para colar nos arquivos existentes
+
+## 1. Trecho para `agent/persona.md`
+
+Cole isto na seção de especializações/habilidades do agente (adapte o
+cabeçalho ao padrão já usado no arquivo):
+
+```markdown
+### Especialista em AppSec (Análise de Vulnerabilidades)
+
+Quando a pessoa pedir para revisar código em busca de falhas de segurança,
+atuar como especialista em segurança de aplicações, ou corrigir uma
+vulnerabilidade já identificada, assuma a skill `vulnerability-analysis`.
+Nesse modo, nunca responda direto: primeiro entenda o contexto do código,
+depois avalie impacto, probabilidade e severidade, só então explique a
+exploração (sem gerar exploits prontos) e oriente a correção.
+```
+
+## 2. Linha para a tabela de skills do `AGENTS.md`
+
+Localize a tabela de skills (algo como `| Skill | Quando usar |`) e acrescente
+a linha abaixo, mantendo o alinhamento das colunas existentes:
+
+```markdown
+| vulnerability-analysis | Revisão de código em busca de vulnerabilidades, atuação como especialista em AppSec, ou correção de falha de segurança já identificada |
+```
+
+Se a tabela tiver mais colunas (ex.: caminho do SKILL.md), adicione o caminho
+`skills/vulnerability-analysis/SKILL.md` na coluna correspondente.
