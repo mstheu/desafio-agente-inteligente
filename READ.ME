@@ -1,0 +1,44 @@
+# Skill: Vulnerability Analysis
+
+## O que essa skill faz
+
+Essa skill especializa o agente em **análise de vulnerabilidades de aplicação
+(AppSec)**. Sem ela, o agente responderia qualquer pergunta sobre código de
+forma direta. Com ela ativa, o agente passa a seguir um processo de análise de
+segurança antes de sugerir qualquer correção:
+
+1. **Entende o contexto** do código/sistema (quem usa, de onde vêm os dados,
+   onde está exposto).
+2. **Avalia impacto, probabilidade e severidade** da vulnerabilidade
+   encontrada, relacionando-a a uma técnica conhecida (MITRE ATT&CK ou OWASP
+   Top 10).
+3. **Explica como a falha poderia ser explorada**, em nível conceitual — sem
+   gerar exploits prontos para uso.
+4. **Orienta a correção**, explicando por que ela resolve o problema.
+
+## Quando o agente usa essa skill
+
+O agente ativa essa skill quando você:
+
+- Pede para revisar um trecho de código em busca de vulnerabilidades;
+- Pede para ele atuar "como especialista em AppSec" (ou um termo equivalente);
+- Compartilha uma vulnerabilidade já conhecida e pede ajuda para corrigi-la e
+  validar a correção.
+
+Isso está configurado na tabela de skills do `AGENTS.md` e no trecho
+correspondente em `agent/persona.md`.
+
+## Por que isso é diferente de só "consertar o código"
+
+Um agente sem essa skill tende a aplicar a correção óbvia sem explicar o
+raciocínio por trás dela. Essa skill força um passo a passo (contexto → risco →
+explicação → correção), o que é mais próximo de como um analista de segurança
+humano trabalha, e ajuda quem está aprendendo a entender **por que** uma
+mudança é necessária, não só **qual** mudança fazer.
+
+## Arquivos relacionados
+
+- `SKILL.md` (nesta pasta): as regras que o agente segue.
+- `agent/knowledge/security-basics.md`: os conceitos de base (vulnerabilidade,
+  ameaça, risco, tríade CIA, boas práticas) que a skill usa na etapa de
+  avaliação.
