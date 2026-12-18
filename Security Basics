@@ -1,0 +1,64 @@
+# Security Basics
+
+Conceitos de base que o agente consulta ao usar a skill
+`vulnerability-analysis`. Isso não é um tutorial de ataque — é vocabulário e
+critérios para avaliação de risco.
+
+## Vulnerabilidade, ameaça e risco
+
+Esses três termos são frequentemente confundidos, mas significam coisas
+diferentes:
+
+- **Vulnerabilidade**: uma falha ou fraqueza em um sistema, código ou processo
+  que pode ser explorada (ex.: uma consulta SQL montada por concatenação de
+  strings).
+- **Ameaça**: um agente ou evento com potencial de explorar uma vulnerabilidade
+  e causar dano (ex.: um atacante automatizando tentativas de injeção, ou até
+  um erro humano acidental).
+- **Risco**: a combinação da probabilidade de uma ameaça explorar uma
+  vulnerabilidade com o impacto que isso causaria. Risco é o que de fato
+  importa priorizar — nem toda vulnerabilidade com ameaça plausível tem risco
+  alto, e vice-versa.
+
+Resumindo: **Risco ≈ Vulnerabilidade × Ameaça × Impacto**.
+
+## A tríade CIA (Confidencialidade, Integridade, Disponibilidade)
+
+Praticamente todo incidente de segurança pode ser descrito em termos de qual
+pilar dessa tríade foi violado:
+
+| Pilar | Significado | Exemplo de violação |
+| --- | --- | --- |
+| **Confidencialidade** | Só quem tem permissão acessa a informação | Um SQL Injection que vaza dados de outros usuários |
+| **Integridade** | A informação não é alterada de forma não autorizada | Um atacante que modifica o preço de um produto via parâmetro manipulado |
+| **Disponibilidade** | O sistema continua acessível para quem precisa dele | Um ataque de negação de serviço (DoS) que derruba o servidor |
+
+Ao avaliar uma vulnerabilidade, é útil identificar explicitamente qual(is)
+pilar(es) estão em jogo — isso ajuda a justificar a severidade atribuída.
+
+## Boas práticas gerais (para orientar correções)
+
+- **Nunca confie na entrada do usuário.** Toda entrada externa deve ser
+  validada (tipo, tamanho, formato) antes de ser usada.
+- **Use consultas parametrizadas / prepared statements** em vez de concatenar
+  strings para montar comandos SQL — isso neutraliza a maior parte dos SQL
+  Injections.
+- **Aplique o princípio do menor privilégio**: cada usuário, processo ou
+  serviço deve ter apenas as permissões estritamente necessárias.
+- **Defesa em profundidade**: não dependa de uma única camada de proteção
+  (ex.: só validação no front-end); combine validação, autenticação,
+  autorização e monitoramento.
+- **Mantenha dependências e sistemas atualizados** para fechar vulnerabilidades
+  conhecidas antes que sejam exploradas.
+- **Registre e monitore eventos de segurança** (logs de autenticação, acessos
+  incomuns), para detectar tentativas de exploração mesmo quando a prevenção
+  falha.
+
+## Referências de classificação
+
+- **OWASP Top 10**: lista das categorias de vulnerabilidades web mais comuns e
+  impactantes (ex.: Injection, Broken Access Control, Security
+  Misconfiguration).
+- **MITRE ATT&CK**: catálogo de táticas e técnicas usadas por atacantes reais,
+  útil para nomear *como* um ataque específico se encaixa em um padrão
+  conhecido, não apenas descrevê-lo de forma isolada.
